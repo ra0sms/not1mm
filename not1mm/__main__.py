@@ -1288,7 +1288,15 @@ class MainWindow(QtWidgets.QMainWindow):
         the_button.setPalette(self.current_palette)
 
     def check_esm_with_enter(self) -> None:
-        """Check for ESM, otherwise save contact."""
+        """Check for ESM, otherwise save contact.
+        If the callsign field contains a numeric frequency value,
+        change the VFO to that frequency instead.
+        """
+        callsign_text = self.callsign.text().strip()
+        if callsign_text and self.is_floatable(callsign_text):
+            self.change_freq(callsign_text)
+            self.clearinputs()
+            return
         if self.use_esm:
             if hasattr(self.contest, "process_esm"):
                 self.contest.process_esm(self, with_enter=True)
